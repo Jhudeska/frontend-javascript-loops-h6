@@ -23,6 +23,11 @@ const salaryDetails = [
 	{name: 'Otis', salary: 2800}
 ];
 
+for (let i =0; i < salaryDetails.length; i++) {
+	console.log(`Beste ${salaryDetails[i].name}, je salaris van €${salaryDetails[i].salary},- is zojuist overgemaakt. Val me nu alsjeblieft niet meer lastig.`);
+}
+console.log();
+
 // ==========================================
 // Opdracht 2. Wanneer iemand een verlof-aanvraag doet, moet Bob eerst uit zijn hoofd uitrekenen of deze medewerker nog
 // voldoende vrije dagen over heeft voor de aanvraag. En dat gaat nog wel eens mis... Zorg ervoor dat het aantal vakantiedagen
@@ -44,6 +49,11 @@ const vacationDays = [
 	{name: 'Otis', totalVacationDays: 25, usedVacationDays: 7},
 ];
 
+for (let i =0; i < vacationDays.length; i++) {
+	console.log(`${vacationDays[i].name} heeft nog ${vacationDays[i].totalVacationDays - vacationDays[i].usedVacationDays} vakantiedagen over.`);
+}
+
+console.log();
 
 // ==========================================
 // Opdracht 3. Bob heeft een lijst van medewerkers en de opleidingen die ze volgen. Hij wil weten wie er een opleiding volgen
@@ -62,6 +72,15 @@ const employeesInTraining = [
 	{name: 'Nina', training: 'Teamworktraining', month: 'Maart'},
 	{name: 'Otis', training: 'Teamworktraining', month: 'Februari'},
 ];
+
+for (let i = 0; i < employeesInTraining.length; i++) {
+	if (employeesInTraining[i].month === 'Januari') {
+		console.log(
+			`${employeesInTraining[i].name}: ${employeesInTraining[i].training}`
+		);
+	}
+}
+console.log();
 
 // ==========================================
 // Opdracht 4a. Medewerkers worden ieder jaar beoordeelt op hun functioneren. Het is aan Bob om de scores om te zetten
@@ -89,6 +108,31 @@ const scores = [
 	{name: 'Otis', score: 100, salaryIncrease: null},
 ];
 
+
+for (let i = 0; i < scores.length; i++) {
+
+	const score = scores[i].score;
+
+	if (score === 100) {
+		console.log("6%");
+		salaryIncrease = "6%";
+	} else if (score >= 90) {
+		console.log("4%");
+		salaryIncrease = "4%";
+	} else if (score >= 70) {
+		console.log("3%");
+		salaryIncrease = "3%";
+	} else if (score >= 60) {
+		console.log("2%");
+		salaryIncrease = "2%";
+	} else {
+		console.log("0%");
+		salaryIncrease = "0%";
+	}
+}
+console.log(scores)
+console.log();
+
 // ==========================================
 // Opdracht 4b. Breid je script uit door het percentage op te slaan in de 'salaryIncrease'-property van ieder object in de array.
 
@@ -103,7 +147,29 @@ const scores = [
 // 	{name: 'Otis', score: 100, salaryIncrease: '6%'},
 // ];
 // ==========================================
+for (let i = 0; i < scores.length; i++) {
 
+	const score = scores[i].score;
+
+	if (score === 100) {
+		console.log("6%");
+		scores[i].salaryIncrease = "6%";
+	} else if (score >= 90) {
+		console.log("4%");
+		scores[i].salaryIncrease = "4%";
+	} else if (score >= 70) {
+		console.log("3%");
+		scores[i].salaryIncrease = "3%";
+	} else if (score >= 60) {
+		console.log("2%");
+		scores[i].salaryIncrease = "2%";
+	} else {
+		console.log("0%");
+		scores[i].salaryIncrease = "0%";
+	}
+}
+console.log(scores)
+console.log();
 
 
 // ==========================================
@@ -131,9 +197,26 @@ const employees = [
 	{firstName: 'Otis', lastName: 'Kuiper'},
 ];
 
+console.log(employees);
+
+for (let i = 0; i < employees.length; i++) {
+	employees[i].email = employees[i].firstName + '.' + employees[i].lastName + '@loop-it-solutions.nl' ;
+}
+
+console.log(employees);
+console.log();
+
 // ==========================================
 // Opdracht 6 (BONUS). Bob wil dat alle e-mailadressen in kleine letters worden opgeslagen, zodat ze consistent zijn.
 // Kun je je script aanpassen om dit voor elkaar te krijgen? Dit heb je nog niet geleerd, maar Google is your best friend...
 // ==========================================
 
 
+for (const key in employees) {
+			employees[key].firstName = employees[key].firstName.toLowerCase()
+			employees[key].lastName = employees[key].lastName.toLowerCase()
+			employees[key].email = employees[key].email.toLowerCase()
+}
+
+console.log(employees);
+console.log();
